@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amin & Nada - The Wedding</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Courier+Prime&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Reset & Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-light: #d6cae1;
+            --bg-dark: #2c271d;  
+            --text-light: #f4edd9;
+            --text-dark: #332f27;
+            --accent-gold: #c4b69c;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cinzel', serif;
+            background-color: #d8cdb6; 
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- SCREEN 1: Hero Cover --- */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(44, 39, 29, 0.45), rgba(44, 39, 29, 0.45)), 
+                        url('Screenshot 2026-06-06 185352.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .names {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 6.5rem; 
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+        .announcement {
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* --- Compact Stacked Invitation Button --- */
+        .music-btn {
+            display: inline-block; 
+            background-color: var(--accent-gold);
+            color: #211e18;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            line-height: 1.5;
+        }
+        .music-btn span {
+            display: block; 
+        }
+        .music-btn :first-child {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+        .music-btn :last-child {
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        .music-btn:hover {
+            background-color: #e2d7be;
+            transform: scale(1.05);
+        }
+        
+        .hero-footer {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- MAIN CONTENT CONTAINER --- */
+        .main-gallery {
+            display: none; 
+        }
+
+        /* --- SCREEN 2: Forever Looks --- */
+        .forever-looks {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+        .split-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            max-width: 1100px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .side-text {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-align: center;
+            width: 200px;
+        }
+        .center-img-frame {
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .center-img-frame img {
+            width: 100%;
+            display: block;
+        }
+        .story-paragraph {
+            max-width: 750px;
+            text-align: center;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #4a453a;
+            padding: 0 20px;
+        }
+
+        /* --- SCREEN 3: Full Width Banner --- */
+        .banner-section {
+            width: 100%;
+            height: 100vh;
+            background: url('WhatsApp Image 2026-06-05 at 5.40.45 AM.jpg') no-repeat center center/cover;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.2);
+        }
+
+        /* --- SCREEN 4: The Day We Waited For --- */
+        .calendar-section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+        .calendar-wrap {
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            max-width: 1000px;
+            width: 100%;
+        }
+        .cal-bg-photo {
+            width: 400px;
+            opacity: 0.85;
+        }
+        .cal-right-side {
+            position: absolute;
+            left: 300px;
+            top: -20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cal-title {
+            font-family: 'Pinyon Script', cursive; 
+            font-size: 6.5rem;                    
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            white-space: nowrap;
+            text-transform: none;                 
+        }
+        .cal-grid-img {
+            width: 520px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* --- SCREEN 5: Countdown & Mini Gallery --- */
+        .countdown-section {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Screenshot 2026-06-06 191524.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+        .countdown-box {
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            padding: 30px 40px;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            background: rgba(0,0,0,0.3);
+            max-width: 650px;
+            width: 100%;
+        }
+        .countdown-title {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .timer-number {
+            font-size: 3.5rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+        .timer-label {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: rgba(244, 237, 217, 0.8);
+            text-transform: uppercase;
+        }
+
+        .mini-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            max-width: 1000px;
+            width: 100%;
+        }
+        .mini-grid img {
+            width: 260px;
+            height: 360px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+        .mini-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- SCREEN 6: Reception & Map Frame --- */
+        .reception-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .reception-title {
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin-bottom: 30px;
+        }
+        .reception-venue {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .reception-loc {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        
+        .map-interactive-container {
+            position: relative;
+            max-width: 450px;
+            width: 100%;
+            cursor: pointer;
+        }
+        .map-frame {
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+        .map-frame img {
+            width: 100%;
+            display: block;
+        }
+
+        .map-tooltip {
+            position: absolute;
+            top: -55px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background-color: #211e18;
+            color: #f4edd9;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.75rem;
+            padding: 10px 15px;
+            border-radius: 4px;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+        }
+        .map-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #211e18 transparent;
+            display: block;
+            width: 0;
+        }
+
+        .map-interactive-container:hover .map-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+        }
+        .map-interactive-container:hover .map-frame {
+            transform: translateY(2px);
+        }
+
+        /* --- SCREEN 7: Footer Quote --- */
+        .quote-section {
+            min-height: 80vh;
+            background-color: #26231c; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            color: #dbcaa9;
+        }
+        .quote-text {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.5rem;                    
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+        .footer-proposal-img {
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 768px) {
+            .names { font-size: 4.2rem; }
+            .split-row { flex-direction: column; gap: 20px; }
+            .cal-right-side { position: static; margin-top: 20px; }
+            .cal-title { font-size: 4rem; white-space: normal; line-height: 1.2; }
+            .quote-text { font-size: 2.4rem; }
+            .cal-grid-img { width: 100%; }
+            .cal-bg-photo { display: none; }
+            .mini-grid { flex-direction: column; align-items: center; }
+            .hero-footer { flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+            .timer-number { font-size: 2.2rem; }
+            .timer-label { font-size: 0.7rem; }
+            .map-tooltip { font-size: 0.65rem; padding: 8px 10px; top: -45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="Stephen_Sanchez_-_Until_I_Found_You_(mp3.pm).mp3" loop></audio>
+
+    <div class="hero-container" id="cover">
+        <div class="main-content">
+            <h1 class="names">Amin & Nada</h1>
+            <p class="announcement">Are Getting Married</p>
+            <button class="music-btn" onclick="unlockWebsite()">
+                <span>Click to</span>
+                <span>Open Invitation</span>
+            </button>
+        </div>
+        <div class="hero-footer">
+            <div>July 28, 2026, 7:00 PM</div>
+            <div>Layali Hall, Hilton King's Ranch</div>
+        </div>
+    </div>
+
+    <div class="main-gallery" id="content-gallery">
+
+        <section class="forever-looks">
+            <div class="split-row">
+                <div class="side-text">FOREVER LOOKS</div>
+                <div class="center-img-frame">
+                    <img src="WhatsApp Image 2026-06-05 at 5.25.49 AM.jpeg" alt="Amin and Nada Couple Picture">
+                </div>
+                <div class="side-text">GOOD ON US</div>
+            </div>
+            <p class="story-paragraph">
+                From a small “hello” to a love that changed everything, our journey has been full of surprises, 
+                laughter, and beautiful memories. We found each other in the most unexpected way, and now we’re 
+                choosing forever. Join us as we celebrate the beginning of our life together.
+            </p>
+        </section>
+
+        <section class="banner-section"></section>
+
+        <section class="calendar-section">
+            <div class="calendar-wrap">
+                <img class="cal-bg-photo" src="Screenshot 2026-06-06 190326.png" alt="Flower Background Background">
+                <div class="cal-right-side">
+                    <h3 class="cal-title">The Day We<br>Waited For</h3>
+                    <img class="cal-grid-img" src="Screenshot 2026-06-06 183117.png" alt="July Calendar Grid with Heart">
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="countdown-box">
+                <div class="countdown-title">wedding countdown</div>
+                
+                <div class="timer-grid">
+                    <div class="timer-number" id="days">00</div>
+                    <div class="timer-number" id="hours">00</div>
+                    <div class="timer-number" id="minutes">00</div>
+                    <div class="timer-number" id="seconds">00</div>
+
+                    <div class="timer-label">DAYS</div>
+                    <div class="timer-label">HOURS</div>
+                    <div class="timer-label">MINS</div>
+                    <div class="timer-label">SECS</div>
+                </div>
+            </div>
+            <div class="mini-grid">
+                <img src="WhatsApp Image 2026-06-05 at 5.28.16 AM.jpeg" alt="Cake Cutting Grid Cutout" style="object-position: left;">
+                <img src="WhatsApp Image 2026-06-05 at 5.25.49 AM (3).jpeg" alt="Looking At Each Other Cutout" style="object-position: center;">
+                <img src="WhatsApp Image 2026-06-05 at 5.25.49 AM (1).jpeg" alt="Arch Entry Cutout" style="object-position: right;">
+            </div>
+        </section>
+
+        <section class="reception-section">
+            <h2 class="reception-title">RECEPTION</h2>
+            <h3 class="reception-venue">Reception Venue</h3>
+            <p class="reception-loc">Hilton Kings Ranch, Alexandria</p>
+            
+            <div class="map-interactive-container" onclick="window.open('https://www.hilton.com/en/hotels/alykrhi-hilton-alexandria-kings-ranch/?SEO_id=GMB-EMEA-HI-ALYKRHI', '_blank')">
+                <div class="map-tooltip">🔗 Click to open Hilton Alexandria King's Ranch Map</div>
+                <div class="map-frame">
+                    <img src="Screenshot 2026-06-06 180932.png" alt="Google Map Location Layout Diagram">
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <p class="quote-text">Your presence is truly the best gift we could ask for.</p>
+            <img class="footer-proposal-img" src="Screenshot 2026-06-06 191858.png" alt="Proposal Ring Reveal Memory Picture">
+        </section>
+
+    </div>
+
+    <script>
+        function unlockWebsite() {
+            const gallery = document.getElementById('content-gallery');
+            gallery.style.display = 'block';
+
+            const music = document.getElementById('bg-music');
+            music.play().catch(function(error) {
+                console.log("Audio playback structural notice:", error);
+            });
+            
+            setTimeout(() => {
+                window.scrollTo({
+                    top: window.innerHeight,
+                    behavior: 'smooth'
+                });
+            }, 50);
+        }
+
+        // Standardized date format ensures seamless execution across all modern browsers
+        const weddingDate = new Date("2026-07-28T19:00:00").getTime();
+
+        function updateWeddingCountdown() {
+            const now = new Date().getTime();
+            const difference = weddingDate - now;
+
+            if (difference > 0) {
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+                document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+                document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+                document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+            } else {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                clearInterval(timerInterval);
+            }
+        }
+        
+        updateWeddingCountdown();
+        const timerInterval = setInterval(updateWeddingCountdown, 1000);
+    </script>
+
+</body>
+</html>
